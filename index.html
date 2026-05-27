@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pohon Berakar - Matematika Diskrit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- POPUP PEMBUKTIAN -->
+
+<div id="popupPembuktian" class="popup">
+
+    <div class="popup-content">
+
+        <span class="close" onclick="tutupPopup()">
+            &times;
+        </span>
+
+        <h2>📊 Pembuktian Manual</h2>
+
+<pre>
+Root = A
+
+Parent(D) = B
+Parent(E) = B
+
+Child(C) = {F,G}
+
+Leaf = {D,E,F,G}
+
+Level(A) = 0
+Level(B) = 1
+Level(C) = 1
+Level(D) = 2
+Level(E) = 2
+Level(F) = 2
+Level(G) = 2
+
+Height = 2
+</pre>
+
+    </div>
+
+</div>
+    <script src="script.js"></script>
+
+    <div class="header">
+        <p class="project">PROJECT MATEMATIKA DISKRIT</p>
+
+        <h1>🌳 Pohon Berakar</h1>
+
+        <p class="subtitle">
+            Website Pembelajaran Interaktif Materi Pohon Berakar (Rooted Tree)
+        </p>
+
+        <div class="identitas">
+            <p><b>Nama:</b> Alya Fitriani</p>
+            <p><b>NIM:</b> 2507953</p>
+            <p><b>Kelas:</b> 2B</p>
+        </div>
+    </div>
+
+    <div class="bab-menu">
+        <button onclick="tampilBab('bab1')"> 📖 Materi</button>
+        <button onclick="tampilBab('bab4')"> 📝 Contoh Soal</button>
+        <button onclick="tampilBab('bab5')">🎯 Evaluasi</button>
+    </div>
+
+    <div id="materi-menu"
+    class="materi-menu">
+
+    <button onclick="tampilBab('bab1')">
+        BAB 1
+    </button>
+
+    <button onclick="tampilBab('bab2')">
+        BAB 2
+    </button>
+
+    <button onclick="tampilBab('bab3')">
+        BAB 3
+    </button>
+
+    </div>
+
+    <!-- BAB 1 -->
+    <section id="bab1" class="slide">
+        <div class="card">
+
+            <h2>BAB 1 - Pengertian Pohon Berakar</h2>
+
+            <p>
+                Pohon berakar (Rooted Tree) adalah pohon yang memiliki satu simpul khusus yang disebut akar (root).
+            </p>
+
+            <p>
+                Semua simpul lainnya dapat ditelusuri dari akar melalui hubungan parent dan child.
+            </p>
+
+            <p>
+                Pohon yang salah satu simpulnya diperlakukan sebagai akar dan sisi-sisinya diberi arah sehingga menjadi graf berarah disebut pohon berakar.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- BAB 2 -->
+    <section id="bab2" class="slide">
+        <div class="card">
+
+            <h2>BAB 2 - Struktur Pohon Berakar</h2>
+
+<pre>
+          A
+        /   \
+       B     C
+      / \   / \
+     D   E F   G
+</pre>
+
+            <p>A adalah root.</p>
+            <p>B dan C adalah child dari A.</p>
+            <p>D, E, F, dan G adalah leaf.</p>
+
+        </div>
+    </section>
+
+    <!-- BAB 3 -->
+    <section id="bab3" class="slide">
+        <div class="card">
+
+            <h2>BAB 3 - Terminologi Pohon Berakar</h2>
+
+            <div class="istilah-grid">
+
+                <div class="istilah-card">
+                    <h3>🌳 Root (Akar)</h3>
+                    <p>Simpul utama yang menjadi titik awal suatu pohon berakar.</p>
+                    <p>Semua simpul lain dapat ditelusuri dari root.</p>
+                </div>
+
+                <div class="istilah-card">
+                    <h3>👨‍👧 Parent (Orang tua)</h3>
+                    <p>Simpul yang berada satu tingkat di atas suatu simpul dan terhubung langsung dengannya Misalnya, jika B terhubung ke D, maka B adalah parent dari D.</p>
+                </div>
+
+                <div class="istilah-card">
+                    <h3>👶 Child (Anak)</h3>
+                    <p>Simpul yang berada di bawah parent dan terhubung langsung dengannya.</p> 
+                    <p>Misalnya D dan E adalah child dari B.</p>
+                </div>
+
+                <div class="istilah-card">
+                    <h3>👫 Sibling( Saudara Kandung)</h3>
+                    <p>Dua atau lebih simpul yang memiliki parent yang sama. Misalnya D dan E merupakan sibling karena sama-sama memiliki parent B.</p>
+                </div>
+
+                <div class="istilah-card">
+                    <h3>🍃 Leaf(Daun)</h3>
+                    <p>Simpul yang tidak memiliki anak. Pada contoh pohon sederhana, D, E, F, dan G adalah daun.</p>
+                </div>
+
+                <div class="istilah-card">
+                    <h3>📍 Path(Lintasan)</h3>
+                    <p>Urutan simpul yang menghubungkan satu simpul kesimpul lainnya. Contoh lintasan dari A ke G adalah A-> C-> G.</p>
+                </div>
+
+                <div class="istilah-card">
+                    <h3>📏 Level(Tingkat)</h3>
+                    <p>Posisi suatu simpul dihitung dari root.</p>
+                       <p>Root berada pada level 0, anak root berada pada level 1, dan seterusnya.</p>
+                </div>
+
+                <div class="istilah-card">
+                    <h3>📐 Height(Tinggi Pohon)</h3>
+                    <p>Level maksimum yang dimiliki pohon.</p>
+                    <p>Semakin panjang lintasan dari root ke daun terdalam, semakin tinggi pohon tersebut.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BAB 4 -->
+    <section id="bab4" class="slide">
+        <div class="card">
+
+            <h2>BAB 4 - Contoh Soal</h2>
+
+            <ol>
+                <li>Tentukan root dari pohon di atas!</li>
+                <li>Siapa parent dari node D?</li>
+                <li>Siapa child dari node C?</li>
+                <li>Sebutkan seluruh node leaf!</li>
+                <li>Tentukan tinggi (height) pohon!</li>
+            </ol>
+
+        </div>
+    </section>
+
+    <!-- BAB 5 -->
+    <section id="bab5" class="slide">
+        <div class="card">
+
+            <h2>BAB 5 - Evaluasi</h2>
+
+            <p>1. Root dari pohon adalah?</p>
+            <input type="radio" name="q1" value="A"> A<br>
+            <input type="radio" name="q1" value="B"> B<br>
+            <input type="radio" name="q1" value="C"> C<br><br>
+
+            <p>2. Parent dari D adalah?</p>
+            <input type="radio" name="q2" value="A"> A<br>
+            <input type="radio" name="q2" value="B"> B<br>
+            <input type="radio" name="q2" value="C"> C<br><br>
+
+            <p>3. Child dari C adalah?</p>
+            <input type="radio" name="q3" value="A"> D,E<br>
+            <input type="radio" name="q3" value="B"> F,G<br>
+            <input type="radio" name="q3" value="C"> B,C<br><br>
+
+            <p>4. Node leaf adalah?</p>
+            <input type="radio" name="q4" value="A"> A,B,C<br>
+            <input type="radio" name="q4" value="B"> D,E,F,G<br>
+            <input type="radio" name="q4" value="C"> B,C,D<br><br>
+
+            <p>5. Height pohon adalah?</p>
+            <input type="radio" name="q5" value="A"> 1<br>
+            <input type="radio" name="q5" value="B"> 2<br>
+            <input type="radio" name="q5" value="C"> 3<br><br>
+
+            <button onclick="cekJawaban()">Periksa Jawaban</button>
+
+            <div id="hasil"></div>
+
+            <hr>
+
+
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
